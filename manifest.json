@@ -1,0 +1,16 @@
+{
+  "name": "FinDash - Dashboard",
+  "short_name": "FinDash",
+  "description": "Dashboard financiero y PWA seguro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2916/2916298.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

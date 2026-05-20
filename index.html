@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinDash - Dashboard Financiero</title>
+    <!-- Google Fonts para tipografía moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Barra Lateral -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <span>FinDash</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-label">Menu Principal</div>
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Billetera</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Portafolio</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                    <span>Transacciones</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ajustes</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <!-- Encabezado -->
+            <header class="top-header">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar criptomoneda, símbolo...">
+                </div>
+
+                <div class="user-actions">
+                    <button class="icon-btn notification">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge"></span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-info">
+                            <span class="name">alecita</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Principal -->
+            <div class="dashboard-content">
+                <div class="content-header">
+                    <div>
+                        <h1 class="page-title">Resumen del Mercado</h1>
+                        <p class="page-subtitle">Datos en tiempo real alimentados por la API de CoinCap.</p>
+                    </div>
+                    <button id="refresh-btn" class="primary-btn">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        Actualizar Datos
+                    </button>
+                </div>
+
+                <!-- Tarjetas de Resumen (Top Cryptos) -->
+                <div class="stats-grid">
+                    <!-- Bitcoin Card -->
+                    <div class="stat-card glass-panel">
+                        <div class="card-header">
+                            <div class="coin-info">
+                                <div class="coin-icon btc"><i class="fa-brands fa-bitcoin"></i></div>
+                                <h3>Bitcoin <span>BTC</span></h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="price-info">
+                                <h2 id="btc-price" class="loading-text">Cargando...</h2>
+                                <div id="btc-change" class="change-badge">--</div>
+                            </div>
+                            <div class="chart-mockup btc-chart"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ethereum Card -->
+                    <div class="stat-card glass-panel">
+                        <div class="card-header">
+                            <div class="coin-info">
+                                <div class="coin-icon eth"><i class="fa-brands fa-ethereum"></i></div>
+                                <h3>Ethereum <span>ETH</span></h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="price-info">
+                                <h2 id="eth-price" class="loading-text">Cargando...</h2>
+                                <div id="eth-change" class="change-badge">--</div>
+                            </div>
+                            <div class="chart-mockup eth-chart"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tendencia Global Card -->
+                    <div class="stat-card glass-panel gradient-card">
+                        <div class="card-header">
+                            <div class="coin-info">
+                                <div class="coin-icon global"><i class="fa-solid fa-globe"></i></div>
+                                <h3>Tendencia Global <span>Top 15</span></h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="price-info">
+                                <h2 id="global-trend" class="loading-text">Calculando...</h2>
+                                <div class="change-badge" style="background: transparent; color: rgba(255,255,255,0.8); padding: 0;">Promedio 24h</div>
+                            </div>
+                            <div class="chart-mockup global-chart"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Datos -->
+                <div class="market-table-section glass-panel">
+                    <div class="section-header">
+                        <h2>Top Criptomonedas</h2>
+                        <div class="table-actions">
+                            <button class="filter-btn active">Top 15</button>
+                            <button class="filter-btn">Ganadores</button>
+                            <button class="filter-btn">Perdedores</button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="market-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Activo</th>
+                                    <th class="text-right">Precio (USD)</th>
+                                    <th class="text-right">Cambio 24h</th>
+                                    <th class="text-right">Cap. Mercado</th>
+                                    <th class="text-right">Volumen 24h</th>
+                                </tr>
+                            </thead>
+                            <tbody id="crypto-table-body">
+                                <!-- Filas generadas dinámicamente por JavaScript -->
+                                <tr>
+                                    <td colspan="6" class="table-loading">
+                                        <i class="fa-solid fa-circle-notch fa-spin"></i> Conectando con la API y obteniendo datos del mercado...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registrado con éxito', reg))
+                    .catch(err => console.log('Error al registrar Service Worker', err));
+            });
+        }
+    </script>
+</body>
+</html>
